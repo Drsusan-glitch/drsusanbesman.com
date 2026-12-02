@@ -67,6 +67,16 @@
   [headers.values]
     Cache-Control = "public, max-age=604800"
 
+# Short link to the newsletter sign-up (for email signatures and Alma messages)
+[[redirects]]
+  from = "/newsletter"
+  to = "/blog/#newsletter"
+  status = 302
+[[redirects]]
+  from = "/newsletter/"
+  to = "/blog/#newsletter"
+  status = 302
+
 # Short link to the free guide (used in text messages and social posts)
 [[redirects]]
   from = "/guide"
