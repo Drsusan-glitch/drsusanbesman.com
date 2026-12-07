@@ -1,9 +1,11 @@
 name: Publish scheduled blog posts
-# Every Monday this publishes any post in _scheduled/posts.json whose date has
+# Every day this publishes any post in _scheduled/posts.json whose date has
 # arrived. Netlify then puts the updated site live automatically.
+# Posts are dated Sundays: GitHub often starts scheduled runs many hours late,
+# so this gets each article live well before Monday's social posts.
 on:
   schedule:
-    - cron: "15 14 * * 1"   # Mondays 14:15 UTC = 9:15 a.m. Eastern (10:15 a.m. in summer)
+    - cron: "15 5 * * *"    # daily 05:15 UTC = 12:15 a.m. Eastern (1:15 a.m. in summer)
   workflow_dispatch: {}      # lets you run it by hand from the Actions tab
 permissions:
   contents: write

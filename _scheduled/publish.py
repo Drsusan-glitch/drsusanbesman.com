@@ -1,6 +1,6 @@
 """Publish scheduled blog posts whose date has arrived.
 
-Run from the repository root (the GitHub Action does this every Monday).
+Run from the repository root (the GitHub Action does this every day).
 Each entry in _scheduled/posts.json is published once, on or after its date
 (Eastern time). Already-published posts are skipped, so it is safe to re-run.
 
