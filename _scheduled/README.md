@@ -1,7 +1,11 @@
 # Scheduled blog posts
 
-Posts listed in `posts.json` publish automatically every Monday morning
-(see `.github/workflows/publish-scheduled.yml`). Netlify puts them live.
+Posts listed in `posts.json` publish automatically on their date. A check
+runs every day just after midnight Eastern (see
+`.github/workflows/publish-scheduled.yml`), and Netlify puts them live.
+
+GitHub often starts these runs hours late, so posts are dated the Sunday
+before their Monday social posts. That way each article is always live first.
 
 - Change a date: edit `date` in `posts.json`.
 - Cancel a post: remove its entry from `posts.json`.
