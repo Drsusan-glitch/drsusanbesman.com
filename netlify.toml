@@ -66,6 +66,198 @@
   to = "/services/divorce-recovery-therapy/"
   status = 301
 
+# Old-site addresses (drsusanalbinder.com and the previous site) → matching new pages.
+# Google and old bookmarks still send visitors to these; without this they hit "page not found".
+# Netlify treats /page and /page/ the same, so one rule covers both.
+[[redirects]]
+  from = "/susan-albinder-phd-lmft-psychotherapist-boca-raton-fl"
+  to = "/about/"
+  status = 301
+[[redirects]]
+  from = "/services-psychotherapist-boca-raton-fl"
+  to = "/services/"
+  status = 301
+[[redirects]]
+  from = "/psychology-services-psychotherapist-boca-raton-fl"
+  to = "/services/"
+  status = 301
+[[redirects]]
+  from = "/counseling-health-psychotherapist-boca-raton-fl"
+  to = "/services/"
+  status = 301
+[[redirects]]
+  from = "/womens-issues-psychotherapist-boca-raton-fl"
+  to = "/services/"
+  status = 301
+[[redirects]]
+  from = "/family-therapy-techniques-psychotherapist-boca-raton-fl"
+  to = "/services/"
+  status = 301
+[[redirects]]
+  from = "/general-appointment-psychotherapist-boca-raton-fl"
+  to = "/book/"
+  status = 301
+[[redirects]]
+  from = "/contact-us-psychotherapist-boca-raton-fl"
+  to = "/book/"
+  status = 301
+[[redirects]]
+  from = "/psychotherapy-for-divorce-psychotherapist-boca-raton-fl"
+  to = "/services/divorce-recovery-therapy/"
+  status = 301
+[[redirects]]
+  from = "/divorce-recovery-therapy-psychotherapist-boca-raton-fl"
+  to = "/services/divorce-recovery-therapy/"
+  status = 301
+[[redirects]]
+  from = "/co-parenting-counseling-psychotherapist-boca-raton-fl"
+  to = "/services/co-parenting-counseling/"
+  status = 301
+[[redirects]]
+  from = "/couples-counseling-psychotherapist-boca-raton-fl"
+  to = "/services/couples-therapy/"
+  status = 301
+[[redirects]]
+  from = "/couples-therapy-psychotherapist-boca-raton-fl"
+  to = "/services/couples-therapy/"
+  status = 301
+[[redirects]]
+  from = "/infidelity-counseling-psychotherapist-boca-raton-fl"
+  to = "/services/couples-therapy/"
+  status = 301
+[[redirects]]
+  from = "/health-and-wellness-coaching-psychotherapist-boca-raton-fl"
+  to = "/services/health-wellness-coaching/"
+  status = 301
+[[redirects]]
+  from = "/holistic-aging-programs-psychotherapist-boca-raton-fl"
+  to = "/services/health-wellness-coaching/"
+  status = 301
+[[redirects]]
+  from = "/nutrigenomics-testing-psychotherapist-boca-raton-fl"
+  to = "/services/nutrigenomics-testing/"
+  status = 301
+[[redirects]]
+  from = "/transitions-psychotherapist-boca-raton-fl"
+  to = "/services/midlife-empty-nest-therapy/"
+  status = 301
+[[redirects]]
+  from = "/stress-management-psychotherapist-boca-raton-fl"
+  to = "/services/anxiety-therapy/"
+  status = 301
+[[redirects]]
+  from = "/adolescents-psychotherapist-boca-raton-fl"
+  to = "/services/teen-therapy/"
+  status = 301
+[[redirects]]
+  from = "/eating-disorders-psychotherapist-boca-raton-fl"
+  to = "/services/individual-therapy/"
+  status = 301
+[[redirects]]
+  from = "/adults-psychotherapist-boca-raton-fl"
+  to = "/services/individual-therapy/"
+  status = 301
+[[redirects]]
+  from = "/young-adult-psychotherapy-psychotherapist-boca-raton-fl"
+  to = "/services/individual-therapy/"
+  status = 301
+[[redirects]]
+  from = "/cognitive-behavioral-therapy-psychotherapist-boca-raton-fl"
+  to = "/services/individual-therapy/"
+  status = 301
+[[redirects]]
+  from = "/psychotherapy-for-relationship-trauma-psychotherapist-boca-raton-fl"
+  to = "/services/individual-therapy/"
+  status = 301
+[[redirects]]
+  from = "/post-traumatic-stress-disorder-psychotherapist-boca-raton-fl"
+  to = "/services/individual-therapy/"
+  status = 301
+[[redirects]]
+  from = "/overcome-personality-issues-psychotherapist-boca-raton-fl"
+  to = "/services/individual-therapy/"
+  status = 301
+[[redirects]]
+  from = "/healthcare-news/gynophobia-the-fear-of-women"
+  to = "/services/anxiety-therapy/"
+  status = 301
+[[redirects]]
+  from = "/healthcare-news/what-are-the-rarest-phobias"
+  to = "/services/anxiety-therapy/"
+  status = 301
+[[redirects]]
+  from = "/healthcare-news/cause-of-functional-dysphagia-anxiety-depression-more"
+  to = "/services/anxiety-therapy/"
+  status = 301
+[[redirects]]
+  from = "/healthcare-news/how-to-deal-with-blushing-when-you-have-social-anxiety-disorder"
+  to = "/services/anxiety-therapy/"
+  status = 301
+[[redirects]]
+  from = "/healthcare-news/positive-affirmations-for-social-anxiety"
+  to = "/services/anxiety-therapy/"
+  status = 301
+[[redirects]]
+  from = "/healthcare-news/revealing-the-impact-of-parental-tech-use-on-adolescent-mental-health-and-behavior"
+  to = "/services/teen-therapy/"
+  status = 301
+[[redirects]]
+  from = "/healthcare-news/20-warning-signs-of-untreated-mental-illness"
+  to = "/services/individual-therapy/"
+  status = 301
+[[redirects]]
+  from = "/healthcare-news/dissociative-identity-disorder-identity-switch-triggers"
+  to = "/services/individual-therapy/"
+  status = 301
+[[redirects]]
+  from = "/healthcare-news/list-of-documented-psychological-disorders"
+  to = "/services/individual-therapy/"
+  status = 301
+[[redirects]]
+  from = "/healthcare-news/9-common-depression-triggers-and-how-to-manage-them"
+  to = "/services/individual-therapy/"
+  status = 301
+[[redirects]]
+  from = "/healthcare-news/can-birth-control-cause-depression"
+  to = "/services/individual-therapy/"
+  status = 301
+[[redirects]]
+  from = "/healthcare-news/depression-virtual-reality-may-help-improve-mental-health"
+  to = "/services/individual-therapy/"
+  status = 301
+[[redirects]]
+  from = "/healthcare-news/your-guide-to-situational-depression-vs-clinical-depression"
+  to = "/services/individual-therapy/"
+  status = 301
+[[redirects]]
+  from = "/healthcare-news/mens-mental-health-the-facts-and-real-risks"
+  to = "/services/individual-therapy/"
+  status = 301
+[[redirects]]
+  from = "/healthcare-news/what-makes-someone-self-centered"
+  to = "/services/individual-therapy/"
+  status = 301
+[[redirects]]
+  from = "/thank-you-book-a-consultation"
+  to = "/book/"
+  status = 301
+[[redirects]]
+  from = "/blog/post-divorce-therapy-how-to-rebuild-co-parent-and-thrive-in-your-next-chapter"
+  to = "/services/divorce-recovery-therapy/"
+  status = 301
+[[redirects]]
+  from = "/blog/practicing-better-self-care-for-a-better-you"
+  to = "/blog/"
+  status = 301
+[[redirects]]
+  from = "/healthcare-news/*"
+  to = "/blog/"
+  status = 301
+[[redirects]]
+  from = "/healthcare-news"
+  to = "/blog/"
+  status = 301
+
 [[headers]]
   for = "/assets/*"
   [headers.values]
@@ -81,15 +273,18 @@
   to = "/blog/#newsletter"
   status = 302
 
-# Short link to the free guide (used in text messages and social posts)
+# drsusanbesman.com/guide is now the sign-up page (guide/index.html), so every
+# reader from social posts joins the email list before downloading.
+# Direct download link for people already on the list (welcome emails, texts):
 [[redirects]]
-  from = "/guide"
+  from = "/guide/download"
   to = "/assets/rebuilding-after-divorce-guide.pdf"
   status = 302
+# Old links that used the homepage section address
 [[redirects]]
-  from = "/guide/"
-  to = "/assets/rebuilding-after-divorce-guide.pdf"
-  status = 302
+  from = "/%23guide"
+  to = "/guide/"
+  status = 301
 
 # Short link to the life coaching page (for the Instagram bio and messages)
 [[redirects]]
