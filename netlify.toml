@@ -2,6 +2,10 @@
 [build]
   publish = "."
 
+# Text alert for the coaching request form (see netlify/functions/coaching-text-alert.mjs)
+[functions]
+  directory = "netlify/functions"
+
 # www → non-www (one address for Google; matches the canonical tags)
 [[redirects]]
   from = "https://www.drsusanbesman.com/*"
@@ -87,6 +91,16 @@
   to = "/assets/rebuilding-after-divorce-guide.pdf"
   status = 302
 
+# Short link to the life coaching page (for the Instagram bio and messages)
+[[redirects]]
+  from = "/coaching"
+  to = "/services/life-coaching/"
+  status = 301
+[[redirects]]
+  from = "/coaching/"
+  to = "/services/life-coaching/"
+  status = 301
+
 # Keep scheduled (not yet published) drafts and automation files private
 [[redirects]]
   from = "/_scheduled/*"
@@ -95,6 +109,11 @@
   force = true
 [[redirects]]
   from = "/.github/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/netlify/*"
   to = "/404.html"
   status = 404
   force = true
