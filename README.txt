@@ -10,11 +10,12 @@ WHAT'S INSIDE
   blog/ .................... The Journal + 3 articles
   privacy/ ................. Website Privacy Policy
   sms-privacy-policy/ ...... SMS Privacy Policy (for your texting service)
-  thank-you/ ............... Shown after a newsletter sign-up
+  thank-you/ ............... Shown after a newsletter sign-up (guide download)
   guide-thank-you/ ......... Shown after a guide sign-up (download button)
   coaching-thank-you/ ...... Shown after a coaching request
   404.html ................. "Page not found"
   assets/ .................. Photos, logo, garden video, chat assistant
+  assets/insurance.js ...... "Check your insurance" box (Home and Book pages)
   assets/rebuilding-after-divorce-guide.pdf ... The free guide
   assets/site.css + site.js  Shared polish: mobile menu, sticky header,
                              animations, accessibility (added Nov 2026)
@@ -42,17 +43,56 @@ SHARED POLISH FILES (assets/site.css, assets/site.js)
   Any page that has these two lines in its <head>, right after </style>,
   gets the mobile menu, sticky header, phone link, animations and
   accessibility upgrades:
-    <link rel="stylesheet" href="/assets/site.css">
-    <script src="/assets/site.js" defer></script>
-  Already added to: index.html, 404.html.
+    <link rel="stylesheet" href="/assets/site.css?v=3">
+    <script src="/assets/site.js?v=3" defer></script>
+  Already added to every page.
+  site.js also adds "Prefer to talk first? Call (561) 445-4787" under the
+  green booking band at the bottom of pages that book through Alma.
   To remove the upgrades from a page, delete those two lines.
 
-MAILCHIMP (guide sign-ups)
-  assets/signup.js sends each guide sign-up to Mailchimp (audience
-  "Dr. Susan Besman") AND to Netlify Forms as a backup, then shows the
-  download page. The welcome emails are a Mailchimp Customer Journey that
-  starts when someone signs up. The newsletter form still goes to Netlify
-  only (export the CSV from Netlify Forms when you're ready to email them).
+  IMPORTANT when you change a file in assets/ (site.css, site.js, chat.js,
+  signup.js, insurance.js): visitors' browsers keep these files for up to a
+  week. Change "?v=3" to "?v=4" in every page that loads the file, so
+  everyone gets the new version right away. (chat.js also loads
+  insurance.js, so change the number inside chat.js too.)
+
+MAILCHIMP (guide and newsletter sign-ups)
+  assets/signup.js sends each guide sign-up AND each newsletter sign-up to
+  Mailchimp (audience "Dr. Susan Besman") and to Netlify Forms as a backup,
+  then shows a page with the guide download. The welcome emails are a
+  Mailchimp Customer Journey that starts when someone signs up.
+  Every newsletter box now offers the free guide too ("Send me the guide"),
+  and thank-you/ hands over the download, so both lists get the same gift.
+  WHICH PAGE BROUGHT THEM: each sign-up in Netlify Forms has a "source"
+  field with the page it came from (for example
+  /services/divorce-recovery-therapy/). Check it now and then to see which
+  pages and articles bring in sign-ups.
+  Free-guide boxes ("Not ready to talk yet?") also sit near the bottom of
+  the Services page, the six main therapy service pages and the REBUILD
+  Method page, for visitors who aren't ready to book yet.
+
+INSURANCE CHECKER (assets/insurance.js, added Dec 2026)
+  The "Check your insurance" box on the Home and Book pages, and the chat
+  assistant, answer from the plan list in assets/insurance.js. It must match
+  the "Health insurance plans" list on book/index.html. When you join or
+  leave a plan, change BOTH, then bump ?v=3 as above.
+  Only Blue Cross Blue Shield of Massachusetts is listed, so other Blue
+  Cross plans, and Medicare, Medicaid and TRICARE, get a "please call me"
+  answer with private-pay prices: $200 individual, $250 couples or
+  co-parenting. If your fees change, search every file for "$200" and
+  "$250": they are in page text, in the hidden Google info on every page
+  ("priceRange"), and in insurance.js and chat.js.
+
+CHAT ASSISTANT (assets/chat.js)
+  The "Questions?" bubble answers from a fixed list of questions and
+  answers near the top of chat.js. It sends nothing anywhere: no AI, no
+  data saved. Crisis words always get the 988 / 911 answer first.
+
+BOOKING BOX AT THE END OF ARTICLES
+  Each article ends with a short "Schedule a Free Consultation" box (the
+  part inside <div class="med">). New articles copy it from the newest
+  article, and the "related_html" entries in _scheduled/posts.json hold
+  the same box. If you reword it, change it in both places.
 
 COACHING REQUEST FORM (services/life-coaching/, added Dec 2026)
   Short link for Instagram and messages: drsusanbesman.com/coaching
