@@ -1,7 +1,8 @@
 /* ==========================================================================
-   signup.js — sends guide sign-ups to BOTH Netlify Forms (backup copy)
-   and Mailchimp (welcome emails, plus texts when the visitor opts in),
-   then shows the download page.
+   signup.js — sends guide and newsletter sign-ups to BOTH Netlify Forms
+   (backup copy) and Mailchimp (welcome emails, plus texts when the visitor
+   opts in), then shows the thank-you page with the guide download.
+   Each sign-up also records the page it came from ("source" in Netlify).
 
    If anything goes wrong (Mailchimp slow, no JavaScript, etc.) the form
    falls back to a normal Netlify submission, so no sign-up is ever lost
@@ -96,6 +97,9 @@
     }
 
     form.addEventListener('submit', function (e) {
+      // Which page the sign-up came from (shows in Netlify Forms as "source")
+      var src = form.querySelector('[name="source"]');
+      if (src && !src.value) src.value = window.location.pathname;
       var phoneVal = phone ? phone.value.trim() : '';
       var wantsSms = !!(consent && consent.checked);
       var sms = null;

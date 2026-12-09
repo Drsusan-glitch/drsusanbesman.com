@@ -161,3 +161,53 @@ a.card:hover img{filter:saturate(1.08) brightness(1.03)}
 .vframe.playing .vplay{display:none}
 .vframe .vtag{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);white-space:nowrap;background:#4F6F5A;color:#FAF7EE;font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:9px 18px;border-radius:100px;box-shadow:0 8px 20px rgba(47,68,54,.25)}
 @media(max-width:600px){.vframe{max-width:320px}}
+
+/* ==========================================================================
+   Sales pass (Dec 2026): insurance checker, free-guide offer on service
+   pages, booking box at the end of blog posts, "call" line under the
+   big booking band.
+   ========================================================================== */
+
+/* ---------- "Check your insurance" box (assets/insurance.js) ---------- */
+.inscheck{background:#FFFDF6;border:1px solid #E2E6D2;border-radius:18px;padding:clamp(22px,3vw,32px);margin-top:36px;max-width:760px}
+.inscheck:empty{display:none}
+.ic-form label{display:block;font-family:'Cormorant Garamond',serif;font-size:clamp(24px,3vw,30px);font-weight:600;color:#4F6F5A;line-height:1.1;margin:0 0 14px}
+.ic-row{display:flex;flex-wrap:wrap;gap:10px}
+.ic-row input{flex:1 1 160px;min-width:0;font:inherit;font-size:17px;padding:13px 20px;border:1px solid #CFD6BE;border-radius:100px;background:#FAF7EE;color:#2F4436}
+.ic-row input:focus{outline:2px solid #E5B83A;border-color:#E5B83A}
+.ic-row .btn{padding:13px 30px}
+.ic-out:empty{display:none}
+.ic-out{margin-top:20px;padding:18px 20px;border-radius:14px;background:#EEF2E2;font-size:16px;line-height:1.6}
+.ic-out p{margin:0 0 10px}.ic-out p:last-child{margin-bottom:0}
+.ic-out ul{margin:0 0 12px;padding-left:20px}.ic-out li{margin-bottom:4px}
+.ic-out.ic-yes{background:#E8F0DC;border-left:4px solid #5E7A3A}
+.ic-out.ic-no,.ic-out.ic-blue,.ic-out.ic-gov{background:#FBF3DC;border-left:4px solid #E5B83A}
+.ic-out .ic-cta{margin-top:16px}
+@media (max-width:480px){.inscheck{padding:22px 16px}.ic-row .btn{padding:13px 22px}.ic-out{padding:16px}.ic-out .ic-cta .btn{display:block;text-align:center;padding:14px 12px;font-size:15px}}
+
+/* ---------- Free guide offer ("Not ready to talk yet?") ---------- */
+.gblock{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:clamp(24px,4vw,52px);align-items:center;background:#FFFDF6;border:1px solid #E2E6D2;border-radius:20px;padding:clamp(24px,4vw,44px)}
+.gblock .gcover{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 16px 34px rgba(47,68,54,.24);transform:rotate(-2deg)}
+.gblock h2{margin:0 0 12px;font-size:clamp(30px,3.6vw,40px)}
+.gblock .eyebrow{margin-bottom:10px}
+.gblock .gsub{margin:0 0 6px;font-size:17px}
+.gblock .small{margin:12px 0 0}
+@media (max-width:700px){.gblock{grid-template-columns:1fr}.gblock .gcover{width:118px}}
+
+/* Text-message consent under the guide forms (same look as the homepage) */
+.nform .opt{font-weight:400;color:#5A6654}
+.smsc{flex:1 1 100%;order:5}.nform button{order:6}
+.smsc .chk{flex-direction:row;align-items:flex-start;gap:10px;font-size:15px;font-weight:700;color:#2F4436;cursor:pointer}
+.smsc .chk input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:#4F6F5A;padding:0}
+.smsc .legal{font-size:12.5px;line-height:1.5;color:#5A6654;margin:6px 0 0 30px}.smsc .legal a{color:#4F6F5A}
+.smsc .ferr{margin:8px 0 0;color:#9B2C1F;font-size:14px;font-weight:700}
+.js .smsc.off{display:none}
+
+/* ---------- Blog posts: the "Related service" box becomes a booking box ---------- */
+article.post .med{background:#FFFDF6;border:1px solid #E2E6D2;border-left:4px solid #E5B83A;border-radius:14px;padding:24px 28px;font-size:17px;line-height:1.65}
+article.post .med .btn{margin-top:16px}
+article.post .med small{display:block;margin-top:14px;font-size:15px;color:#5A6654}
+
+/* ---------- "Prefer to talk first? Call …" under the big booking band (site.js) ---------- */
+.cta .cta-call{margin:20px auto 0;font-size:17px;color:#EEF3EA}
+.cta .cta-call a{color:#F2CF5B;font-weight:800;white-space:nowrap}

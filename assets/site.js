@@ -159,7 +159,25 @@
       }, { threshold: 0.2 }).observe(bigCta);
     }
 
-    /* 10. Gentle fade-up of content as it scrolls into view */
+    /* 10. "Prefer to talk first? Call …" under the big booking band, for
+       visitors who would rather phone than book online */
+    var band = document.querySelector('section.cta');
+    var bandBtn = band && band.querySelector('a.btn');
+    var bandTel = document.querySelector('footer a[href^="tel:"]');
+    if (bandBtn && bandTel && !band.querySelector('.cta-call') &&
+        /helloalma\.com|#request/.test(bandBtn.getAttribute('href') || '')) {
+      var call = document.createElement('p');
+      call.className = 'cta-call';
+      call.appendChild(document.createTextNode('Prefer to talk first? Call '));
+      var callLink = document.createElement('a');
+      callLink.href = bandTel.getAttribute('href');
+      callLink.textContent = bandTel.textContent.trim();
+      call.appendChild(callLink);
+      call.appendChild(document.createTextNode('.'));
+      band.appendChild(call);
+    }
+
+    /* 11. Gentle fade-up of content as it scrolls into view */
     if (!reduceMotion && 'IntersectionObserver' in window) {
       var groups = ['.cards', '.steps', '.paths', '.pills', '.facts'];
       var singles = '.split > *, .pillar, .meet, .soon, .faq, .lede, .med, .pull, .postimg';
