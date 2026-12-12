@@ -161,3 +161,18 @@ a.card:hover img{filter:saturate(1.08) brightness(1.03)}
 .vframe.playing .vplay{display:none}
 .vframe .vtag{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);white-space:nowrap;background:#4F6F5A;color:#FAF7EE;font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:9px 18px;border-radius:100px;box-shadow:0 8px 20px rgba(47,68,54,.25)}
 @media(max-width:600px){.vframe{max-width:320px}}
+
+
+/* ---------- Free 15-minute call note (beside Alma links) ---------- */
+.consult-note{font-size:15px;line-height:1.55;margin:12px 0 0;max-width:560px;opacity:.92}
+.consult-note a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.cta .consult-note{margin:14px auto 0;color:#DDE6D6}
+.vin .consult-note{color:#E6ECDF}
+.coach-link{margin-top:12px}
+.nav-note{display:none}
+@media(max-width:900px){.js nav.main.open .nav-note{display:block;flex:1 1 100%;font-size:14px;line-height:1.5;font-weight:400;color:#3E4A3F;margin:6px 0 0;padding:12px 14px;background:#EEF2E2;border-radius:10px}.js nav.main.open .nav-note a{display:inline;padding:0;border:0;font-size:inherit;color:#2F4436;font-weight:700;text-decoration:underline}}
+
+/* ---------- Optional newsletter checkbox on the workbook form ---------- */
+.nform .optin{flex:1 1 100%;flex-direction:row;align-items:flex-start;gap:10px;font-size:15px;font-weight:600;color:#2F4436;cursor:pointer;line-height:1.45}
+.nform .optin input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:#4F6F5A;padding:0}
+.nform .optin span{font-weight:400}

@@ -73,6 +73,14 @@
         if (nav.classList.contains('open') && !header.contains(e.target)) setOpen(false);
       });
       nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+
+      /* Free-call tip, shown inside the mobile menu only (hidden on desktop by site.css) */
+      if (nav.querySelector('a[href*="helloalma.com"]') && !nav.querySelector('.nav-note')) {
+        var note = document.createElement('p');
+        note.className = 'nav-note';
+        note.innerHTML = 'On Alma, choose “15-min consultation” for your free call. The 45-minute option is a therapy appointment. Prefer to call? <a href="tel:+15614454787">(561) 445-4787</a>.';
+        nav.appendChild(note);
+      }
       window.matchMedia('(min-width: 1301px)').addEventListener('change', function (m) { if (m.matches) setOpen(false); });
     }
 
