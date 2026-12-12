@@ -1,60 +1,31 @@
 /* ==========================================================================
-   signup.js — sends guide sign-ups to BOTH Netlify Forms (backup copy)
-   and Mailchimp (welcome emails, plus texts when the visitor opts in),
-   then shows the download page.
+   signup.js — free workbook and newsletter forms.
 
-   If anything goes wrong (Mailchimp slow, no JavaScript, etc.) the form
-   falls back to a normal Netlify submission, so no sign-up is ever lost
-   and the visitor always reaches the download page.
+   Workbook (form name "guide"):
+     • Always saved to Netlify Forms, then the visitor goes straight to the
+       download page. The workbook never depends on email marketing.
+     • Only if the visitor ticks the optional newsletter box, the email and
+       first name are also sent to /api/subscribe (a Netlify Function), which
+       asks Mailchimp to email a confirmation link (double opt-in).
+   Newsletter (form name "newsletter"):
+     • The form itself is the opt-in, so it always goes to /api/subscribe too.
+
+   Phone numbers and text-message choices stay in Netlify Forms only; they are
+   never sent to Mailchimp. Nothing personal is put in a web address.
+   If anything goes wrong (no JavaScript, slow network, Mailchimp down or not
+   set up), the form falls back to a normal Netlify submission, so the visitor
+   always reaches the next page.
    ========================================================================== */
 (function () {
   'use strict';
 
-  // From the Mailchimp embedded form codes (Audience: Rebuild Method)
-  var MC_URL = 'https://drsusanbesman.us1.list-manage.com/subscribe/post-json';
-  var MC_U = '3642e6e423858d8a60e260494';
-  var MC_ID = '140fa5f0e6';
-  var FORM_EMAIL_ONLY = '0002c0e1f0';   // email sign-up form
-  var FORM_WITH_SMS = '0007c0e1f0';     // "Website guide form" with SMS phone + consent
-  var MC_HONEYPOT = 'b_' + MC_U + '_' + MC_ID;
-  var TIMEOUT_MS = 4000;
-
-  function toQuery(obj) {
-    return Object.keys(obj).map(function (k) {
-      return encodeURIComponent(k) + '=' + encodeURIComponent(obj[k]);
-    }).join('&');
-  }
+  var TIMEOUT_MS = 5000;
 
   // US numbers only: returns "+1XXXXXXXXXX" or null
   function normalizePhone(raw) {
     var d = String(raw || '').replace(/\D/g, '');
     if (d.length === 11 && d.charAt(0) === '1') d = d.slice(1);
     return d.length === 10 ? '+1' + d : null;
-  }
-
-  // Mailchimp only accepts cross-site sign-ups via JSONP
-  function sendToMailchimp(fields) {
-    return new Promise(function (resolve) {
-      var cb = 'mcCb' + Date.now() + Math.floor(Math.random() * 1000);
-      var params = { u: MC_U, id: MC_ID, f_id: FORM_EMAIL_ONLY, EMAIL: fields.email, FNAME: fields.first, c: cb };
-      if (fields.sms) {
-        params.f_id = FORM_WITH_SMS;
-        params.SMSPHONE = fields.sms;
-        params['SMSPHONE[country]'] = 'US';
-        params['mc-SMSPHONE-ack'] = 'true';
-      }
-      params[MC_HONEYPOT] = '';
-      var s = document.createElement('script');
-      var done = function (result) {
-        try { delete window[cb]; } catch (e) { window[cb] = undefined; }
-        if (s.parentNode) s.parentNode.removeChild(s);
-        resolve(result);
-      };
-      window[cb] = function (data) { done(data); };
-      s.onerror = function () { done({ result: 'error', msg: 'network' }); };
-      s.src = MC_URL + '?' + toQuery(params);
-      document.body.appendChild(s);
-    });
   }
 
   function sendToNetlify(form) {
@@ -66,15 +37,29 @@
     });
   }
 
-  function withTimeout(p) {
-    return Promise.race([p, new Promise(function (r) { setTimeout(function () { r('timeout'); }, TIMEOUT_MS); })]);
+  // Newsletter opt-in only. Returns a short status word, never throws.
+  function subscribe(fields) {
+    return fetch('/api/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(fields)
+    }).then(function (r) {
+      return r.json().then(function (d) { return (d && d.status) || 'error'; }, function () { return 'error'; });
+    }, function () { return 'error'; });
+  }
+
+  function withTimeout(p, fallback) {
+    return Promise.race([p, new Promise(function (r) { setTimeout(function () { r(fallback); }, TIMEOUT_MS); })]);
   }
 
   function wire(form) {
+    var kind = form.getAttribute('name') === 'newsletter' ? 'newsletter' : 'guide';
     var phone = form.querySelector('[name="phone"]');
     var consent = form.querySelector('[name="sms-consent"]');
+    var optin = form.querySelector('[name="newsletter-optin"]');
     var box = form.querySelector('.smsc');
     var err = form.querySelector('.ferr');
+    var busy = false;
 
     function showError(msg, focusEl) {
       if (err) { err.textContent = msg; err.hidden = false; }
@@ -96,13 +81,13 @@
     }
 
     form.addEventListener('submit', function (e) {
+      if (busy) { e.preventDefault(); return; }   // ignore double clicks
       var phoneVal = phone ? phone.value.trim() : '';
       var wantsSms = !!(consent && consent.checked);
-      var sms = null;
 
-      // Validate the optional SMS part (works with or without the rest of this script)
+      // Validate the optional text-message part
       if (phoneVal || wantsSms) {
-        sms = normalizePhone(phoneVal);
+        var sms = normalizePhone(phoneVal);
         if (!phoneVal) { e.preventDefault(); showError('Please add your mobile number, or uncheck the text message box.', phone); return; }
         if (!sms) { e.preventDefault(); showError('Please enter a 10-digit US mobile number, like (561) 555-0123.', phone); return; }
         if (!wantsSms) { e.preventDefault(); showError('To get texts, please check the box. Or clear the number to skip texts.', consent); return; }
@@ -115,23 +100,31 @@
       if (!window.fetch || !window.Promise || !window.URLSearchParams) return; // very old browser: normal submit
 
       e.preventDefault();
+      busy = true;
       var email = ((form.querySelector('[name="email"]') || {}).value || '').trim();
       var first = ((form.querySelector('[name="first-name"]') || {}).value || '').trim();
       var next = form.getAttribute('action') || '/';
+      var wantsEmail = kind === 'newsletter' || !!(optin && optin.checked);
 
-      var netlify = sendToNetlify(form).then(function () { return 'ok'; }, function () { return 'failed'; });
-      var mailchimp = withTimeout(sendToMailchimp({ email: email, first: first, sms: wantsSms ? sms : null }));
+      var netlify = sendToNetlify(form).then(function (r) { return r.ok ? 'ok' : 'failed'; }, function () { return 'failed'; });
+      var mail = wantsEmail
+        ? withTimeout(subscribe({ email: email, first: first, consent: 'yes', source: kind, company: '' }), 'error')
+        : Promise.resolve('none');
 
-      Promise.all([withTimeout(netlify), mailchimp]).then(function (r) {
+      Promise.all([withTimeout(netlify, 'ok'), mail]).then(function (r) {
         if (r[0] === 'failed') {
           // Netlify couldn't be reached by script: submit the form the normal way instead
+          busy = false;
           HTMLFormElement.prototype.submit.call(form);
-        } else {
-          window.location.href = next;
+          return;
         }
+        // Tell the next page only whether a confirmation email was requested.
+        // "received": Mailchimp was asked to send a confirmation (or the person is already on the list).
+        var nl = !wantsEmail ? 'no' : (r[1] === 'received' ? 'confirm' : 'later');
+        window.location.href = next + (next.indexOf('?') < 0 ? '?' : '&') + 'nl=' + nl;
       });
     });
   }
 
-  document.querySelectorAll('form[data-mailchimp]').forEach(wire);
+  document.querySelectorAll('form[data-signup]').forEach(wire);
 })();

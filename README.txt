@@ -47,31 +47,24 @@ SHARED POLISH FILES (assets/site.css, assets/site.js)
   Already added to: index.html, 404.html.
   To remove the upgrades from a page, delete those two lines.
 
-MAILCHIMP (guide sign-ups)
-  assets/signup.js sends each guide sign-up to Mailchimp (audience
-  "Dr. Susan Besman") AND to Netlify Forms as a backup, then shows the
-  download page. The welcome emails are a Mailchimp Customer Journey that
-  starts when someone signs up. The newsletter form still goes to Netlify
-  only (export the CSV from Netlify Forms when you're ready to email them).
-
-COACHING REQUEST FORM (services/life-coaching/, added Dec 2026)
-  Short link for Instagram and messages: drsusanbesman.com/coaching
-  Each request reaches you two ways:
-  1. EMAIL (Netlify form notifications)
-     Netlify -> Forms -> Form notifications. If your email notification
-     says "Any form", you're set. If it names one form, add another
-     Email notification for the form "coaching". Replying to that email
-     goes straight to the person who wrote in.
-  2. TEXT (switches on after a one-time setup)
-     netlify/functions/coaching-text-alert.mjs texts your cell, like:
-       "New coaching request from Jane (Ohio). Details are in your email."
-     The text never includes what the person wrote; that stays in email.
-     Setup: Netlify -> Project configuration -> Environment variables,
-     scope "Functions" (mark the auth token as secret), then redeploy once:
-       TWILIO_ACCOUNT_SID   from your Twilio console
-       TWILIO_AUTH_TOKEN    from your Twilio console
-       TWILIO_FROM_NUMBER   your Twilio number, like +15615551234
-       COACHING_ALERT_TO    your cell, like +15615551234
-     The text alert only runs when the site is published from GitHub
-     (the usual way now), not from a drag-and-drop upload.
-  Check Forms -> "Spam submissions" now and then; a real request can land there.
+WORKBOOK AND NEWSLETTER SIGN-UPS (assets/signup.js + netlify/functions/newsletter-subscribe.mjs)
+  Free workbook (homepage #guide and drsusanbesman.com/guide/):
+    - Every sign-up is saved in Netlify Forms ("guide") and goes straight to
+      the download page. The workbook never depends on email marketing.
+    - Only if the visitor ticks "Yes, send me Dr. Susan's weekly REBUILD
+      emails...", their email and first name go to /api/subscribe, which asks
+      Mailchimp to send a confirmation email (double opt-in). Nobody is added
+      as subscribed until they click it. Existing contacts are never changed,
+      and people who unsubscribed are never re-added.
+    - Phone numbers and text-message consent stay in Netlify Forms only. They
+      are not sent to Mailchimp. Send texts from your texting service using the
+      Netlify Forms export.
+  Newsletter boxes (blog posts, blog page, About): the form itself is the
+  opt-in, and also uses /api/subscribe with double opt-in.
+  To switch Mailchimp on, add these in Netlify > Project configuration >
+  Environment variables (scope: Functions), then redeploy:
+    MAILCHIMP_API_KEY        (mark as secret)
+    MAILCHIMP_SERVER_PREFIX  e.g. us1
+    MAILCHIMP_AUDIENCE_ID
+  Until then, opt-ins are recorded in Netlify Forms (field newsletter-optin)
+  and visitors still get the workbook. Tests: node --test tests/*.test.mjs

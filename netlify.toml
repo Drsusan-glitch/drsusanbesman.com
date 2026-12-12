@@ -2,7 +2,7 @@
 [build]
   publish = "."
 
-# Text alert for the coaching request form (see netlify/functions/coaching-text-alert.mjs)
+# Functions: coaching text alert, and newsletter opt-in (/api/subscribe)
 [functions]
   directory = "netlify/functions"
 
@@ -304,6 +304,11 @@
   force = true
 [[redirects]]
   from = "/.github/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/tests/*"
   to = "/404.html"
   status = 404
   force = true
