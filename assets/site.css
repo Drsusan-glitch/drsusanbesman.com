@@ -176,3 +176,8 @@ a.card:hover img{filter:saturate(1.08) brightness(1.03)}
 .nform .optin{flex:1 1 100%;flex-direction:row;align-items:flex-start;gap:10px;font-size:15px;font-weight:600;color:#2F4436;cursor:pointer;line-height:1.45}
 .nform .optin input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:#4F6F5A;padding:0}
 .nform .optin span{font-weight:400}
+
+/* Secondary hero button: free guide and workbook */
+.hero-guide{margin:22px 0 0}
+.btn.outline{background:transparent;color:#FAF7EE !important;border:2px solid #F2CF5B;padding:13px 28px}
+.btn.outline:hover{background:rgba(242,207,91,.15)}
