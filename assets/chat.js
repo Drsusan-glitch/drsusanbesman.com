@@ -1,11 +1,11 @@
 (function(){
 var root=(document.currentScript&&document.currentScript.src||'').replace(/assets\/chat\.js.*$/,'');
-var ALMA='https://secure.helloalma.com/providers/susan-albinder/';
+var BOOK='https://calendar.google.com/calendar/appointments/schedules/AcZssZ1EtlQBmJpS2s8lw8XtHh37Zzqsn5ilU_A1S8I5J6yT3A6fQ-6rTK8H1D7CsruJLR4GjS61avsA';
 var FAQ=[
 {k:['crisis','suicid','kill myself','hurt myself','emergency','self harm','self-harm','988'],a:'If you are in crisis or thinking about harming yourself, please call or text <b>988</b> (Suicide &amp; Crisis Lifeline) or call <b>911</b> now. This chat is not monitored and cannot provide emergency help.'},
 {k:['rebuild','method','program','pillar','coaching program','signature'],a:'The REBUILD Method™ is the framework I use in psychotherapy, built on seven pillars: Restore Your Foundation, Explore What Has Changed, Believe in Yourself, Understand Yourself Again, Intentional Living, Love, and Design Your Next Chapter. You can return to any pillar as your needs change. <a href="'+root+'rebuild-method/">Learn more →</a>'+root+'rebuild-method/">How it works →</a>'},
 {k:['difference','therapy or coaching','coaching','wellness','services','service','offer','which','right for me'],a:'My main service is psychotherapy, guided by the REBUILD Method™. Health &amp; wellness coaching and nutrigenomics testing are separate wellness services, not therapy, and are offered and billed separately. <a href="'+root+'services/">See all services →</a>'},
-{k:['book','booking','appointment','schedule','consult','get started','how do i start','begin'],a:'Start with a free 15-minute call, booked through my secure, HIPAA-compliant Alma portal. On Alma, choose “15-min consultation” for your free call (the 45-minute option is a therapy appointment). Choose a time, complete the intake forms Alma emails you, then we meet in person or online. <a href="'+ALMA+'" target="_blank" rel="noopener">Schedule a free 15-minute call →</a>'},
+{k:['book','booking','appointment','schedule','consult','get started','how do i start','begin'],a:'Start with a free 15-minute phone call: pick any open time on my booking page. If we decide to work together, you’ll complete intake forms through my secure Alma portal, then we meet in person or online. <a href="'+BOOK+'" target="_blank" rel="noopener">Schedule a free 15-minute call →</a>'},
 {k:['online','virtual','telehealth','video','remote','zoom','in person','in-person','outside florida','miami','fort lauderdale','palm beach'],a:'Yes. Therapy is available in person in Boca Raton or by secure video anywhere in Florida.'},
 {k:['divorce','co-parent','coparent','separation','custody'],a:'I offer divorce recovery therapy and co-parenting counseling, and I’m certified by the High Conflict Institute. <a href="'+root+'services/divorce-recovery-therapy/">Learn more →</a>'},
 {k:['couple','marriage','partner','husband','wife'],a:'I work with couples who are dating, married, separated, or deciding about the future. <a href="'+root+'services/couples-therapy/">Couples counseling →</a>'},
@@ -39,7 +39,7 @@ function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&
 function add(html,who){var d=document.createElement('div');d.className='m '+who;d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight}
 function hit(t,k){return new RegExp('(^|[^a-z0-9])'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(t)}
 function answer(q){var t=q.toLowerCase();for(var i=0;i<FAQ.length;i++){for(var j=0;j<FAQ[i].k.length;j++){if(hit(t,FAQ[i].k[j]))return FAQ[i].a}}
-return 'I’m an automated assistant, so I can only answer common questions. For anything else, call <a href="tel:+15614454787">(561) 445-4787</a>, email <a href="mailto:drsusan@drsusanbesman.com">drsusan@drsusanbesman.com</a>, or <a href="'+ALMA+'" target="_blank" rel="noopener">request a consultation</a>.'}
+return 'I’m an automated assistant, so I can only answer common questions. For anything else, call <a href="tel:+15614454787">(561) 445-4787</a>, email <a href="mailto:drsusan@drsusanbesman.com">drsusan@drsusanbesman.com</a>, or <a href="'+BOOK+'" target="_blank" rel="noopener">request a consultation</a>.'}
 function ask(q){add(esc(q),'me');setTimeout(function(){add(answer(q),'bot')},350)}
 function render(){
 if(!open){w.innerHTML='<button class="fab" aria-label="Open chat with questions"><i aria-hidden="true">?</i><span class="t">Questions? Ask here</span></button>';w.querySelector('.fab').onclick=function(){open=true;render()};return}
