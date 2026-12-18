@@ -181,3 +181,9 @@ a.card:hover img{filter:saturate(1.08) brightness(1.03)}
 .hero-guide{margin:22px 0 0}
 .btn.outline{background:transparent;color:#FAF7EE !important;border:2px solid #F2CF5B;padding:13px 28px}
 .btn.outline:hover{background:rgba(242,207,91,.15)}
+
+/* ---------- Blog header image ----------
+   The <img> width/height attributes reserve space while it loads; without
+   height:auto the height attribute (e.g. 900) is used as a fixed CSS height,
+   which stretches the image into a tall box and crops it. */
+.postimg{height:auto}
