@@ -10,6 +10,8 @@ To edit a post before it goes live: edit _scheduled/posts/<slug>.html.
 Test without changing anything: FAKE_DATE=2026-12-07 python3 _scheduled/publish.py --dry-run
 """
 import json, re, sys, os, html, xml.dom.minidom
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import letter  # The REBUILD Letter sign-up blocks
 from datetime import datetime, timezone, timedelta
 
 def add_post(c):
@@ -20,6 +22,7 @@ def add_post(c):
     d = datetime.strptime(c['date'], '%Y-%m-%d')
     date_iso, date_h = c['date'], d.strftime('%B %-d, %Y')
     body = open(c['body']).read().strip()
+    body = letter.insert_mid(body)  # The REBUILD Letter box in the middle of the article
     url = f'https://drsusanbesman.com/blog/{slug}/'
 
     # ---- find current featured post (template) ----
