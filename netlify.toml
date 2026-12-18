@@ -2,7 +2,8 @@
 [build]
   publish = "."
 
-# Functions: coaching text alert, and newsletter opt-in (/api/subscribe)
+# Functions: coaching text alert, The REBUILD Letter sign-up (/api/subscribe)
+# and anonymous site counts (/api/event)
 [functions]
   directory = "netlify/functions"
 
@@ -263,18 +264,11 @@
   [headers.values]
     Cache-Control = "public, max-age=604800"
 
-# Short link to the newsletter sign-up (for email signatures and Alma messages)
-[[redirects]]
-  from = "/newsletter"
-  to = "/blog/#newsletter"
-  status = 302
-[[redirects]]
-  from = "/newsletter/"
-  to = "/blog/#newsletter"
-  status = 302
+# drsusanbesman.com/newsletter is The REBUILD Letter page (newsletter/index.html):
+# the short link for email signatures, social bios and Alma messages.
 
-# drsusanbesman.com/guide is now the sign-up page (guide/index.html), so every
-# reader from social posts joins the email list before downloading.
+# drsusanbesman.com/guide is the free guide page (guide/index.html): readers enter
+# a first name and email to download it; The REBUILD Letter is an optional box.
 # Direct download link for people already on the list (welcome emails, texts):
 [[redirects]]
   from = "/guide/download"
