@@ -296,9 +296,29 @@
   to = "/services/life-coaching/"
   status = 301
 
+# Short links to the referral page for attorneys and other professionals
+# (for email signatures, business cards and the referral sheet)
+[[redirects]]
+  from = "/professionals"
+  to = "/refer/"
+  status = 301
+[[redirects]]
+  from = "/attorneys"
+  to = "/refer/"
+  status = 301
+[[redirects]]
+  from = "/referrals"
+  to = "/refer/"
+  status = 301
+
 # Keep scheduled (not yet published) drafts and automation files private
 [[redirects]]
   from = "/_scheduled/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/_print/*"
   to = "/404.html"
   status = 404
   force = true
