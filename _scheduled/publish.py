@@ -14,6 +14,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import letter  # The REBUILD Letter sign-up blocks
 from datetime import datetime, timezone, timedelta
 
+STORY = 'what-i-learned-about-divorce-after-50'  # the cornerstone article every page links to
+
+
 def add_post(c):
 
     slug, title, desc, sub = c['slug'], c['title'], c['desc'], c['sub']
@@ -116,7 +119,10 @@ def add_reading(service, slug, title, limit=5):
     m = re.search(r'<h2>Helpful reading</h2><ul>(.*?)</ul>', s, re.S)
     if m:
         items = re.findall(r'<li>.*?</li>', m.group(1), re.S)
-        s = s.replace(m.group(0), '<h2>Helpful reading</h2><ul>' + ''.join([li] + items[:limit - 1]) + '</ul>', 1)
+        # her own story always stays first; new posts go after it
+        story = [i for i in items if f'blog/{STORY}/' in i]
+        items = [i for i in items if i not in story]
+        s = s.replace(m.group(0), '<h2>Helpful reading</h2><ul>' + ''.join(story + [li] + items[:limit - 1]) + '</ul>', 1)
     else:
         anchor = '<div style="margin-top:56px"><div class="meet">'
         if anchor not in s:
